@@ -13,7 +13,6 @@
    tarayıcıda <html lang> belirler.
    ═══════════════════════════════════════════════════════════════════ */
 
-const USD_TRY = 50;            // örnek kur — yayında güncellenecek
 const ANNUAL_DISCOUNT = 0.2;
 const TRIO = ['rec', 'fol', 'conf'];
 const TRIO_DISCOUNT = { text: 50, voice: 100 };
@@ -117,10 +116,10 @@ const FAQ_TR = [
   ['Yapay zekâ asistanlarının fiyatı neye göre değişir?', 'Her asistanın sabit bir aylık fiyatı vardır. Fiyatı belirleyen iki şey var: asistanın yaptığı iş ve yazılı mı sesli mi çalıştığı. Kliniğinize gerekmeyen hiçbir asistan için ödeme yapmazsınız.'],
   ['Yazılı ve sesli asistan arasındaki fark nedir?', 'Yazılı asistan WhatsApp, Instagram, Facebook Messenger ve web sitenizden gelen mesajlara cevap verir. Sesli asistan telefonla arar ya da gelen aramayı açar. İkisi de aynı CRM’i ve aynı hasta geçmişini kullanır.'],
   ['Aylık kullanıma ne dahil?', `Her yazılı asistana ayda ${fmt(INCLUDED_MESSAGES)} mesaj, her sesli asistana ayda ${fmt(INCLUDED_MINUTES)} dakika dahildir. Aşan kısım mesaj başına $0,04, dakika başına $0,15 olarak ücretlendirilir.`],
-  ['Takım indirimi nasıl uygulanır?', 'Meta Reklam Yöneticisi, Google Reklam Yöneticisi ve SEO / GEO Uzmanı birlikte alındığında üçü ayda $600 yerine $500 olur. Resepsiyonist, Takip Uzmanı ve Randevu Asistanı birlikte seçildiğinde yazılıda ayda $50, seslide ayda $100 indirim kendiliğinden uygulanır. Yıllık anlaşmada tüm aylık ücretlerden ayrıca %20 daha az ödersiniz.'],
+  ['Takım indirimi nasıl uygulanır?', 'Meta Reklam Yöneticisi, Google Reklam Yöneticisi ve SEO / GEO Uzmanı birlikte alındığında üçü ayda $600 yerine $500 olur. Resepsiyonist, Takip Uzmanı ve Randevu Asistanı birlikte seçildiğinde yazılıda ayda $50, seslide ayda $100 indirim kendiliğinden uygulanır. Yıllık taahhütte tüm aylık ücretlerden ayrıca %20 daha az ödersiniz.'],
   ['Standart destek ile birebir destek arasındaki fark nedir?', 'Standart destekte bize panel ve e-posta üzerinden, iş saatlerinde ulaşırsınız; liste fiyatı budur. Birebir destekte WhatsApp grubu ve telefonla ekibimize doğrudan ulaşırsınız; tüm fiyatlar %30 artar. Yazılımı binlerce kliniğe aynı anda verebiliriz, ama ekibimizin zamanı sınırlıdır. Bu yüzden zamanımızı daha az kullanan klinik daha az öder.'],
   ['Birden fazla şubem var, fiyat nasıl olur?', 'Her ek şube, ilk şubenin ödediği fiyatın yarısını öder. Ayrı bir adres, ayrı bir telefon numarası ya da ayrı bir WhatsApp veya Instagram hesabı ek şube sayılır, çünkü asistanlar her biri için ayrı çalışır. Örneğin ilk şube üç asistan için ayda $1.000 ödüyorsa ikinci şube aynı üç asistan için $500 öder. Üçüncü ve sonraki her şube de $500 öder.'],
-  ['Taahhüt var mı?', 'Fiyatlar yıllık anlaşmaya göre gösterilir; yıllık anlaşma aylık ödemeden %20 daha ucuzdur. Aylık ödemede taahhüt yoktur, istediğiniz ay bırakabilirsiniz.'],
+  ['Yıllık ve aylık taahhüt arasındaki fark nedir?', 'İkisinde de ödemeyi her ay yaparsınız, peşin ödeme yoktur. Fark taahhüt süresindedir. Yıllık taahhütte 12 ay birlikte çalışmayı taahhüt edersiniz, fiyatlar %20 daha düşüktür. Aylık taahhütte istediğiniz ay bırakabilirsiniz.'],
   ['Mevcut CRM’imi ve klinik yazılımımı kullanmaya devam edebilir miyim?', 'Evet. STOAIX CRM her asistanla birlikte gelir, ancak kullandığınız CRM, takvim ya da klinik yazılımıyla da bağlantı kurarız. Entegrasyon için ek ücret alınmaz.'],
   ['Para iade garantisi nasıl işliyor?', 'Başarı kriterini kurulumda birlikte yazılı olarak belirleriz. İlk 30 gün içinde bu kriter karşılanmazsa ödediğiniz ücreti iade ederiz.'],
   ['Hasta verileri güvende mi?', 'Hasta verisi kliniğinize aittir. KVKK ve GDPR kapsamında veri işleme sözleşmesi imzalarız; veriler yalnızca hizmet için kullanılır.'],
@@ -194,10 +193,10 @@ const EN_TEXT = {
     ['What determines the price of the AI agents?', 'Each agent has a fixed monthly price. Two things set it: the work the agent does, and whether it works in writing or by voice. You never pay for an agent your clinic doesn’t need.'],
     ['What is the difference between a written and a voice agent?', 'A written agent replies to messages from WhatsApp, Instagram, Facebook Messenger and your website. A voice agent makes calls or answers incoming ones. Both use the same CRM and the same patient history.'],
     ['What monthly usage is included?', `Each written agent includes ${fmtEn(INCLUDED_MESSAGES)} messages a month, each voice agent ${fmtEn(INCLUDED_MINUTES)} minutes a month. Anything above that is charged at $0.04 per message and $0.15 per minute.`],
-    ['How does the team discount work?', 'The Meta Ads Manager, Google Ads Manager and SEO / GEO Specialist together cost $500 a month instead of $600. When the Receptionist, Follow-up Specialist and Appointment Agent are selected together, a discount of $50 a month on written or $100 a month on voice is applied automatically. On an annual plan you also pay 20% less on all monthly fees.'],
+    ['How does the team discount work?', 'The Meta Ads Manager, Google Ads Manager and SEO / GEO Specialist together cost $500 a month instead of $600. When the Receptionist, Follow-up Specialist and Appointment Agent are selected together, a discount of $50 a month on written or $100 a month on voice is applied automatically. With an annual commitment you also pay 20% less on all monthly fees.'],
     ['What is the difference between standard and direct support?', 'With standard support you reach us through the dashboard and email, in business hours; that is the list price. With direct support you reach our team directly by WhatsApp group and phone, and every price is 30% higher. We can give the software to thousands of clinics at once, but our team’s time is limited, so a clinic that uses less of it pays less.'],
     ['I have more than one location. How is it priced?', 'Each additional location pays half of what the first location pays. A separate address, phone number, WhatsApp or Instagram account counts as an additional location, because the agents work separately for each one. For example, if the first location pays $1,000 a month for three agents, the second pays $500 for the same three agents. The third and every further location also pays $500.'],
-    ['Is there a commitment?', 'Prices are shown for the annual plan, which is 20% cheaper than paying monthly. Monthly payment comes with no commitment; you can stop in any month.'],
+    ['What is the difference between an annual and a monthly commitment?', 'You pay every month in both cases; there is no upfront payment. The difference is the commitment. With an annual commitment you agree to work together for 12 months and prices are 20% lower. With a monthly commitment you can stop in any month.'],
     ['Can I keep using my existing CRM and clinic software?', 'Yes. STOAIX CRM comes with every agent, but we also connect to the CRM, calendar or clinic software you already use. There is no extra charge for integration.'],
     ['How does the money-back guarantee work?', 'We agree the success criteria together in writing at setup. If they aren’t met within the first 30 days, we refund what you paid.'],
     ['Is patient data safe?', 'Patient data belongs to your clinic. We sign a data processing agreement under KVKK and GDPR; the data is used only to deliver the service.'],
@@ -210,10 +209,10 @@ const UI = {
     locale: 'tr-TR', per: '/ay', written: 'Yazılı', voice: 'Sesli', price: 'Fiyat', from: 'başlangıç fiyatı', sample: 'örnek veri',
     agent: 'Asistan', included: 'Dahil', notIncluded: 'Yok', both: '✓ Yazılı ve sesli', inTeam: '✓ Takımda', addTeam: '+ Takıma ekle',
     metaAds: 'Meta Reklam Yöneticisi', receptionist: 'Resepsiyonist',
-    trio: 'Satış takımı indirimi', trioWho: 'Resepsiyonist, Takip Uzmanı ve Randevu Asistanı birlikte', annualDeal: 'yıllık anlaşma',
+    trio: 'Satış takımı indirimi', trioWho: 'Resepsiyonist, Takip Uzmanı ve Randevu Asistanı birlikte', annualDeal: 'yıllık taahhüt', monthlyDeal: 'aylık taahhüt',
     mktTeam: 'Pazarlama takımı indirimi', mktTeamWho: 'Üç pazarlama asistanı birlikte: $600 yerine $500',
     writtenSub: 'WhatsApp, Instagram ve web mesajları', voiceSub: 'Telefon aramaları',
-    billing: 'Ödeme dönemi', monthly: 'Aylık', yearly: 'Yıllık', yearlyOff: '−%20',
+    billing: 'Taahhüt', monthly: 'Aylık', yearly: 'Yıllık', yearlyOff: '−%20',
     support: 'Destek modeli', supStd: 'Standart destek', supStdSub: 'Panel ve e-posta', supDirect: 'Birebir destek', supDirectSub: 'WhatsApp ve telefon',
     chosen: 'Seçili', choose: 'Bununla göster',
     optLabel: n => `${n} seçeneği`,
@@ -221,17 +220,20 @@ const UI = {
     trioApplied: p => `Takım indirimi uygulandı: −${p}/ay`,
     trioHint: (n, p) => `${n} eklenirse −${p}/ay indirim`,
     count: n => `${n} asistan`,
-    note: (y, d) => `${y ? 'Yıllık anlaşma fiyatları (aylık ödemeden %20 daha ucuz)' : 'Aylık ödeme fiyatları (yıllık anlaşmada %20 daha ucuz)'}, ${d ? 'birebir destekle (+%30)' : 'standart destekle'}. Örnek kur: 1 $ = ${USD_TRY} ₺.`,
+    note: (y, d) => `${y ? 'Yıllık taahhüt fiyatları (aylık taahhütten %20 daha ucuz)' : 'Aylık taahhüt fiyatları (yıllık taahhütte %20 daha ucuz)'}, ${d ? 'birebir destekle (+%30)' : 'standart destekle'}. Peşin ödeme yok, ödemeler her ay yapılır.`,
+    pickHint: 'Bir fiyata dokunun, takımınıza eklensin. Toplamınız ekranın altında görünür.',
+    branches: 'Şube', clear: 'Temizle', perBranch: n => n > 1 ? `${n} şube` : '1 şube',
+    picked: n => `${n} asistan seçildi`, addLabel: n => `${n} takıma ekle`,
     ldName: 'STOAIX yapay zekâ asistanları', ldType: 'Klinikler için yapay zekâ hasta iletişimi ve pazarlama asistanları', ldCatalog: 'Asistan fiyatları'
   },
   en: {
     locale: 'en-GB', per: '/mo', written: 'Written', voice: 'Voice', price: 'Price', from: 'starting price', sample: 'sample data',
     agent: 'Agent', included: 'Included', notIncluded: 'Not included', both: '✓ Written and voice', inTeam: '✓ In your team', addTeam: '+ Add to team',
     metaAds: 'Meta Ads Manager', receptionist: 'Receptionist',
-    trio: 'Sales team discount', trioWho: 'Receptionist, Follow-up Specialist and Appointment Agent together', annualDeal: 'annual plan',
+    trio: 'Sales team discount', trioWho: 'Receptionist, Follow-up Specialist and Appointment Agent together', annualDeal: 'annual commitment', monthlyDeal: 'monthly commitment',
     mktTeam: 'Marketing team discount', mktTeamWho: 'All three marketing agents together: $500 instead of $600',
     writtenSub: 'WhatsApp, Instagram and web messages', voiceSub: 'Phone calls',
-    billing: 'Billing period', monthly: 'Monthly', yearly: 'Annual', yearlyOff: '−20%',
+    billing: 'Commitment', monthly: 'Monthly', yearly: 'Annual', yearlyOff: '−20%',
     support: 'Support model', supStd: 'Standard support', supStdSub: 'Dashboard and email', supDirect: 'Direct support', supDirectSub: 'WhatsApp and phone',
     chosen: 'Selected', choose: 'Show prices with this',
     optLabel: n => `${n} option`,
@@ -239,7 +241,10 @@ const UI = {
     trioApplied: p => `Team discount applied: −${p}/mo`,
     trioHint: (n, p) => `Add ${n} for −${p}/mo`,
     count: n => `${n} ${n === 1 ? 'agent' : 'agents'}`,
-    note: (y, d) => `${y ? 'Annual plan prices (20% less than paying monthly)' : 'Monthly prices (20% less on an annual plan)'}, ${d ? 'with direct support (+30%)' : 'with standard support'}.`,
+    note: (y, d) => `${y ? 'Annual commitment prices (20% less than monthly)' : 'Monthly commitment prices (20% less with an annual commitment)'}, ${d ? 'with direct support (+30%)' : 'with standard support'}. No upfront payment; you pay every month.`,
+    pickHint: 'Tap a price to add it to your team. Your total appears at the bottom of the screen.',
+    branches: 'Locations', clear: 'Clear', perBranch: n => n > 1 ? `${n} locations` : '1 location',
+    picked: n => `${n} ${n === 1 ? 'agent' : 'agents'} selected`, addLabel: n => `Add ${n} to team`,
     ldName: 'STOAIX AI agents', ldType: 'AI patient communication and marketing agents for clinics', ldCatalog: 'Agent prices'
   }
 };
@@ -328,11 +333,10 @@ function avatar(a, mode) {
 
 // Durum her değişimde yeni nesne olarak kurulur; mevcut nesneler değiştirilmez.
 const initialModes = Object.fromEntries(AGENTS.map(a => [a.id, a.opts[0].k]));
-let state = Object.freeze({ billing: 'yearly', support: 'std', modes: Object.freeze(initialModes), picks: Object.freeze([]), open: Object.freeze(BLOCKS.filter(b => b.open).map(b => b.id)) });
+let state = Object.freeze({ billing: 'yearly', support: 'std', branches: 1, modes: Object.freeze(initialModes), picks: Object.freeze([]), open: Object.freeze(BLOCKS.filter(b => b.open).map(b => b.id)) });
 const setState = patch => { state = Object.freeze({ ...state, ...patch }); render(); };
 
 const usd = n => '$' + fmt(Math.round(n));
-const tl = n => '≈ ₺' + fmt(Math.round(n * USD_TRY));
 const optOf = (a, k) => a.opts.find(o => o.k === k);
 const picked = id => state.picks.find(p => p.id === id);
 const isYearly = () => state.billing === 'yearly';
@@ -359,7 +363,7 @@ function cardHtml(a) {
       <p class="pain">${a.pain}</p>
       <div class="proof"><b class="num">${a.proof.v}</b><span>${a.proof.t}</span>${a.proof.sample ? `<span class="ex">${U.sample}</span>` : ''}</div>
       ${opts}
-      <div class="pr"><span class="v num">${usd(shown(o.price))}</span><span class="per">${U.per}</span>${strike}${L === 'en' ? '' : `<span class="tl num">${tl(shown(o.price))}</span>`}</div>
+      <div class="pr"><span class="v num">${usd(shown(o.price))}</span><span class="per">${U.per}</span>${strike}</div>
       <button type="button" class="add" id="add-${a.id}" data-add="${a.id}" aria-pressed="${on}">${on ? U.inTeam : U.addTeam}</button>
     </div>
   </article>`;
@@ -400,7 +404,14 @@ const kindLabel = label => kindIcon(label) ? `<span class="kd">${kindIcon(label)
 // Sütun sınıfı: yazılı ve sesli sütunları ayrı renkte, göz satır boyunca sütunu kaybetmesin.
 const colCls = label => label === U.written ? 'tx' : label === U.voice ? 'vc' : '';
 const cell = (label, html, cls = '') => `<div class="c num ${colCls(label)} ${cls}" role="cell"><span class="lbl">${kindLabel(label)}</span>${html}</div>`;
-const priceCell = (o, label) => cell(label, `<b>${usd(shown(o.price))}</b><span class="per-s">${U.per}</span>${isYearly() ? `<span class="was">${usd(listed(o.price))}</span>` : ''}`, label === U.price ? 'pc span' : 'pc');
+// Fiyat hücresi aynı zamanda hesaplayıcının seçicisi: dokununca o asistan (o seçenekle) takıma girer ya da çıkar.
+const isPicked = (id, k) => state.picks.some(p => p.id === id && p.k === k);
+const priceCell = (a, o, label) => {
+  const on = isPicked(a.id, o.k);
+  const inner = `<b>${usd(shown(o.price))}</b><span class="per-s">${U.per}</span>${isYearly() ? `<span class="was">${usd(listed(o.price))}</span>` : ''}`;
+  return cell(label, `<button type="button" class="pk" data-pick="${a.id}" data-k="${o.k}" aria-pressed="${on}" aria-label="${U.addLabel(a.name + (a.opts.length > 1 ? ' · ' + o.label : ''))}">${inner}<i aria-hidden="true">${on ? '✓' : '+'}</i></button>`,
+    `${label === U.price ? 'pc span' : 'pc'}${on ? ' on' : ''}`);
+};
 const markCell = (label, v) => v === true ? cell(label, `<span class="yes" aria-label="${U.included}">✓</span>`)
   : v === false ? cell(label, `<span aria-label="${U.notIncluded}">—</span>`, 'no') : cell(label, v);
 const nameCell = (n, d) => `<div class="nm" role="rowheader">${n}<small>${d}</small></div>`;
@@ -413,10 +424,10 @@ const off = n => `<span class="yes">−${usd(shown(n))}<span class="per-s">${U.p
 
 function agentRows(a) {
   const t = optOf(a, 'text'), v = optOf(a, 'voice');
-  const pair = t && v ? row(nameCell(a.name, firstClause(t.ln)) + priceCell(t, U.written) + priceCell(v, U.voice)) : '';
+  const pair = t && v ? row(nameCell(a.name, firstClause(t.ln)) + priceCell(a, t, U.written) + priceCell(a, v, U.voice)) : '';
   const rest = a.opts.filter(o => !(t && v) || (o !== t && o !== v));
   const label = o => a.opts.length > 1 ? `${a.name} · ${o.label}` : a.name;
-  return pair + rest.map(o => row(nameCell(label(o), firstClause(o.ln)) + priceCell(o, U.price))).join('');
+  return pair + rest.map(o => row(nameCell(label(o), firstClause(o.ln)) + priceCell(a, o, U.price))).join('');
 }
 
 // Takım indirimleri kendi bloklarının sonunda durur.
@@ -441,7 +452,8 @@ function includedRow(r) {
 const headCol = (label, sub) => `<div class="c ${colCls(label)}" role="columnheader">${kindLabel(label)}<small>${sub}</small></div>`;
 
 export function tableHtml() {
-  const head = `<div class="pt-row pt-head" role="row"><div role="columnheader">${U.agent}</div>${headCol(U.written, U.writtenSub)}${headCol(U.voice, U.voiceSub)}</div>`;
+  const ctx = `${isYearly() ? U.annualDeal : U.monthlyDeal} · ${(isDirect() ? U.supDirect : U.supStd).toLowerCase()}`;
+  const head = `<div class="pt-row pt-head" role="row"><div role="columnheader">${U.agent}<small class="ctx">${ctx}</small></div>${headCol(U.written, U.writtenSub)}${headCol(U.voice, U.voiceSub)}</div>`;
   const priced = BLOCKS.map((b, i) => group(b.title, b.color, i === 0)
     + AGENTS.filter(a => a.block === b.id).map(agentRows).join('') + (teamRow[b.id] ? teamRow[b.id]() : '')).join('');
   const incl = INCLUDED.map(g => group(g.group, 'var(--dim)', false) + g.rows.map(includedRow).join('')).join('');
@@ -470,28 +482,30 @@ function renderTable() {
   document.getElementById('ptNote').textContent = noteText();
 }
 
+// Hesaplayıcı çubuğu: seçilen asistanlar, şube sayısı ve aylık toplam.
+// Toplam = (seçilenler − takım indirimleri) × (1 + ek şube başına %50), seçili taahhüt ve destek modeliyle.
+export function quoteOf(picks, branches) {
+  const items = picks.map(p => ({ a: byId[p.id], o: optOf(byId[p.id], p.k) }));
+  const has = (id, k) => picks.some(p => p.id === id && (k === undefined || p.k === k));
+  const trios = ['text', 'voice'].filter(ch => TRIO.every(id => has(id, ch)));
+  const off = trios.reduce((n, ch) => n + TRIO_DISCOUNT[ch], 0) + (MKT_TEAM.every(id => has(id)) ? MKT_TEAM_DISCOUNT : 0);
+  const one = shown(items.reduce((n, x) => n + x.o.price, 0) - off);
+  return { items, off, total: one * (1 + BRANCH_DISCOUNT * (branches - 1)) };
+}
+
 function renderBar() {
   const bar = document.getElementById('tbar');
-  if (!bar) return; // takım çubuğu yalnız "Takımınızı kurun" açıkken basılır
+  if (!bar) return;
   const has = state.picks.length > 0;
   bar.hidden = !has;
   document.body.classList.toggle('has-team', has);
   if (!has) return;
-  const items = state.picks.map(p => ({ a: byId[p.id], o: optOf(byId[p.id], p.k) }));
-  const trios = ['text', 'voice'].filter(ch => TRIO.every(id => state.picks.some(p => p.id === id && p.k === ch)));
-  const mktOff = MKT_TEAM.every(id => picked(id)) ? MKT_TEAM_DISCOUNT : 0;
-  const trioOff = trios.reduce((s, ch) => s + TRIO_DISCOUNT[ch], 0) + mktOff;
-  const total = shown(items.reduce((s, x) => s + x.o.price, 0) - trioOff);
-
-  document.getElementById('tbarFaces').innerHTML = items.map(x =>
-    `<span class="face" style="--cat:${colorOf(x.a)};color:var(--cat)">${avatar(x.a, x.o.k)}</span>`).join('');
+  const { items, off, total } = quoteOf(state.picks, state.branches);
   document.getElementById('tbarNames').textContent = items.map(x => x.a.opts.length > 1 ? `${x.a.name} (${x.o.label.toLowerCase()})` : x.a.name).join(', ');
-  const near = ['text', 'voice'].find(ch => !trios.includes(ch) && TRIO.filter(id => state.picks.some(p => p.id === id && p.k === ch)).length === 2);
-  document.getElementById('tbarNote').innerHTML = trioOff
-    ? `<b>${U.trioApplied(usd(trioOff))}</b>`
-    : near ? U.trioHint(byId[TRIO.find(id => !state.picks.some(p => p.id === id && p.k === near))].name, usd(TRIO_DISCOUNT[near])) : U.count(items.length);
+  document.getElementById('tbarNote').innerHTML = `${U.picked(items.length)}${off ? ` · <b>${U.trioApplied(usd(shown(off)))}</b>` : ''}`;
+  document.getElementById('tbarBranches').textContent = state.branches;
   document.getElementById('tbarTotal').textContent = usd(total) + U.per;
-  document.getElementById('tbarSub').textContent = isYearly() ? U.annualDeal : (L === 'en' ? '' : tl(total));
+  document.getElementById('tbarSub').textContent = `${isYearly() ? U.annualDeal : U.monthlyDeal} · ${U.perBranch(state.branches)}`;
 }
 
 export function faqHtml() {
@@ -544,7 +558,8 @@ function render() {
   const focused = document.activeElement && document.activeElement.id;
   document.querySelectorAll('[data-billing]').forEach(b => b.setAttribute('aria-pressed', b.dataset.billing === state.billing));
   document.querySelectorAll('.seg [data-support]').forEach(b => b.setAttribute('aria-pressed', b.dataset.support === state.support));
-  document.getElementById('starts').innerHTML = startsHtml();
+  const starts = document.getElementById('starts');
+  if (starts) starts.innerHTML = startsHtml();
   renderTable();
   renderBlocks();
   renderBar();
@@ -606,6 +621,15 @@ function init() {
     const opt = t.closest('[data-opt]'); if (opt) return chooseOpt(opt.dataset.opt, opt.dataset.k);
     const bl = t.closest('[data-billing]'); if (bl) return setState({ billing: bl.dataset.billing });
     const sp = t.closest('[data-support]'); if (sp) return setState({ support: sp.dataset.support });
+    const pk = t.closest('[data-pick]');
+    if (pk) {
+      const { pick: id, k } = pk.dataset;
+      const picks = isPicked(id, k) ? state.picks.filter(p => !(p.id === id && p.k === k)) : [...state.picks, { id, k }];
+      return setState({ picks: Object.freeze(picks) });
+    }
+    const br = t.closest('[data-branch]');
+    if (br) return setState({ branches: Math.max(1, Math.min(20, state.branches + Number(br.dataset.branch))) });
+    if (t.closest('[data-clear]')) return setState({ picks: Object.freeze([]), branches: 1 });
     const th = t.closest('[data-set-theme]');
     if (th) {
       document.documentElement.className = 'pal-' + th.dataset.setTheme;

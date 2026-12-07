@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 import { LINKS } from './v2-content.mjs';
 import { ticker } from './v2-chrome.mjs';
 import { ANALYTICS_SNIPPET } from './site-analytics.mjs';
-import { billingSeg, blocksHtml, categoryDefs, controlsHtml, faqHtml, noteText, setLang, startsHtml, structuredData, tableHtml } from '../js/pricing.mjs';
+import { billingSeg, blocksHtml, categoryDefs, controlsHtml, faqHtml, noteText, setLang, structuredData, tableHtml } from '../js/pricing.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const URL_TR = 'https://stoaix.com/pricing';
@@ -38,10 +38,12 @@ const TEXT = {
     langSwitch: '<a href="/en/pricing" hreflang="en" style="opacity:.45">EN</a><span class="sep">/</span><span>TR</span>',
     brief: 'Tanışma görüşmesi',
     eyebrow: 'Şeffaf fiyatlandırma', h1: 'Pazarlamadan satışa, kliniğinizi büyüten <em>tek sistem.</em>',
-    lead: 'Hastayı getiren reklamdan randevuyu teyit eden asistana kadar her adım tek yerde. Fiyatlar açık: ihtiyacınız olanı seçer, yalnızca onun için ödersiniz.',
+    lead: 'Tüm asistanları ve fiyatlarını tek tabloda keşfedin. İhtiyacınız olanı seçin, yalnızca onun için ödeyin.',
     guarantee: '30 gün para iade garantisi',
     starts: 'Başlangıç fiyatları', more: 'Tüm asistanlar ve dahil olanlar ↓',
-    incl: ['CRM dahil', 'Tüm entegrasyonlar dahil', 'Kurulum dahil', 'Aylık ödemede taahhüt yok'],
+    incl: ['CRM dahil', 'Tüm entegrasyonlar dahil', 'Kurulum dahil', 'Peşin ödeme yok'],
+    pickHint: 'Bir fiyata dokunun, takımınıza eklensin. Toplamınız ekranın altında görünür.',
+    branches: 'Şube', clear: 'Temizle', less: 'Bir şube azalt', moreBr: 'Bir şube ekle',
     pricesEye: 'Tüm fiyatlar', pricesH: 'Her asistanın fiyatı ve içindekiler, tek tabloda',
     pricesP: '<b>Yazılı asistan</b> WhatsApp, Instagram ve web sitenizden gelen mesajlara yazarak cevap verir. <b>Sesli asistan</b> telefonu açar ve hastayı arar. Fiyat iki seçiminize göre değişir: ödeme dönemi ve destek modeli. Fiyatlar aylık, ABD doları cinsindendir.',
     tableLabel: 'Asistan fiyatları ve dahil olanlar',
@@ -62,10 +64,12 @@ const TEXT = {
     langSwitch: '<span>EN</span><span class="sep">/</span><a href="/pricing" hreflang="tr" style="opacity:.45">TR</a>',
     brief: 'Request a briefing',
     eyebrow: 'Transparent pricing', h1: 'From marketing to sales, your clinic grows on <em>one system.</em>',
-    lead: 'Every step in one place, from the ad that brings the patient to the agent that confirms the appointment. Pricing is open: choose what you need and pay only for that.',
+    lead: 'Explore every agent and its price in one table. Choose what you need and pay only for that.',
     guarantee: '30-day money-back guarantee',
     starts: 'Starting prices', more: 'All agents and what’s included ↓',
-    incl: ['CRM included', 'All integrations included', 'Setup included', 'No commitment on monthly'],
+    incl: ['CRM included', 'All integrations included', 'Setup included', 'No upfront payment'],
+    pickHint: 'Tap a price to add it to your team. Your total appears at the bottom of the screen.',
+    branches: 'Locations', clear: 'Clear', less: 'One location less', moreBr: 'One more location',
     pricesEye: 'All prices', pricesH: 'Every agent’s price and what’s included, in one table',
     pricesP: 'A <b>written agent</b> replies in writing to messages from WhatsApp, Instagram and your website. A <b>voice agent</b> answers the phone and calls patients. The price depends on two choices: billing period and support model. Prices are per month, in US dollars.',
     tableLabel: 'Agent prices and what’s included',
@@ -112,7 +116,7 @@ function page(lang) {
 <meta name="twitter:site" content="@stoaix">
 
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>${lang === 'tr' ? '\n<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>' : ''}
-<link rel="stylesheet" href="/css/pricing.css?v=4">
+<link rel="stylesheet" href="/css/pricing.css?v=5">
 
 <!-- Tema, ilk boyamadan önce uygulanır; tercih ana sayfayla ortak. -->
 <script>
@@ -184,20 +188,14 @@ ${ticker(lang)}<header class="nav gut">
     <h1>${c.h1}</h1>
     <p>${c.lead}</p>
     <span class="guar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>${c.guarantee}</span>
-    ${billingSeg()}
-    <div class="starts" id="starts" aria-label="${c.starts}">${startsHtml()}</div>
-    <a class="starts-more" href="#h-prices">${c.more}</a>
     <div class="incl">${c.incl.map((x) => `<span>${x}</span>`).join('')}</div>
   </section>
 
   <section class="sec gut" aria-labelledby="h-prices">
     <div class="wrap">
-      <div class="sec-h">
-        <span class="eyebrow">${c.pricesEye}</span>
-        <h2 id="h-prices">${c.pricesH}</h2>
-        <p>${c.pricesP}</p>
-      </div>
+      <h2 class="sr" id="h-prices">${c.pricesH}</h2>
       <div class="pt-ctl" id="ptCtl">${controlsHtml()}</div>
+      <p class="pt-hint">${c.pickHint}</p>
       <div class="pt" id="priceTable" role="table" aria-label="${c.tableLabel}">${tableHtml()}</div>
       <p class="pt-note" id="ptNote">${noteText()}</p>
     </div>
@@ -237,15 +235,14 @@ ${SHOW_TEAM ? `
   <span class="brand" style="font-size:15px"><span class="mark" style="width:20px;height:20px" aria-hidden="true"></span>STOAIX</span>
   <span>${c.footer}</span>
 </footer>
-${SHOW_TEAM ? `
 <div class="tbar gut" id="tbar" hidden>
-  <div class="faces" id="tbarFaces"></div>
   <div class="who"><div class="t" id="tbarNames"></div><div class="s" id="tbarNote"></div></div>
-  <div class="sum"><div class="v num" id="tbarTotal"></div><div class="s num" id="tbarSub"></div></div>
+  <div class="br"><span>${c.branches}</span><button type="button" data-branch="-1" aria-label="${c.less}">−</button><b class="num" id="tbarBranches">1</b><button type="button" data-branch="1" aria-label="${c.moreBr}">+</button></div>
+  <div class="sum"><div class="v num" id="tbarTotal"></div><div class="s" id="tbarSub"></div></div>
+  <button type="button" class="clr" data-clear>${c.clear}</button>
   <a class="btn" ${CALL}>${c.barBtn}</a>
 </div>
-` : ''}
-<script type="module" src="/js/pricing.mjs?v=5"></script>
+<script type="module" src="/js/pricing.mjs?v=6"></script>
 <script src="/js/demo-popup.js?v=6" defer></script>
 </body>
 </html>
