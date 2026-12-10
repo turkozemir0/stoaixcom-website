@@ -38,6 +38,7 @@
   --dim:rgba(242,242,240,.45); --soft:rgba(242,242,240,.65);
   --btn-bg:#F2F2F0; --btn-fg:#0A0A0B; --good:#4FD1A5;
   --c-mkt:#6E8BFF; --c-sales:#4FD1A5; --c-loyal:#E0A45C;
+  --c-tx:#B49CFF; --c-vc:#FF9B7A;
   --head-hi:#4A4B58; --head-lo:#0D0D12; --set:#E6E7EE;
   --mark:url('/assets/v2/stoaix-mark-white.png');
   color-scheme:dark;
@@ -48,6 +49,7 @@
   --dim:rgba(20,20,15,.5); --soft:rgba(20,20,15,.65);
   --btn-bg:#14140F; --btn-fg:#F1EEE8; --good:#0E7A5F;
   --c-mkt:#2340F0; --c-sales:#10715F; --c-loyal:#A35A22;
+  --c-tx:#6A3FD8; --c-vc:#B9461F;
   --head-hi:#FFFFFF; --head-lo:#CFCAC1; --set:#2A2B33;
   --mark:url('/assets/v2/stoaix-mark-blue.png');
   color-scheme:light;
@@ -142,6 +144,34 @@ h1, h2, h3, h4, p { margin:0; text-wrap:balance; }
 .muted { color:var(--dim); font-weight:500; font-size:13px; }
 .was { color:var(--dim); font-weight:500; font-size:13px; text-decoration:line-through; margin-left:6px; }
 .pt-note { text-align:center; font-size:13px; color:var(--dim); margin-top:18px; }
+
+/* Yazılı ve sesli sütunları kendi renginde: başlıkta etiket, satırlarda hafif zemin. */
+.pt-row .c.tx { background:color-mix(in srgb, var(--c-tx) 5%, transparent); }
+.pt-row .c.vc { background:color-mix(in srgb, var(--c-vc) 5%, transparent); }
+.pt-head .c.tx, .pt-head .c.tx .kd { color:var(--c-tx); }
+.pt-head .c.vc, .pt-head .c.vc .kd { color:var(--c-vc); }
+.pt-head .c { display:grid; justify-items:center; gap:4px; }
+.pt-head .c .kd { font-size:14px; letter-spacing:.1em; }
+.pt-head .c small { font-size:11.5px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--dim); }
+.pt-row .lbl .kd { color:inherit; }
+.pt-row .c.tx .lbl { color:var(--c-tx); }
+.pt-row .c.vc .lbl { color:var(--c-vc); }
+.pt-row .c.pc b { font-size:19px; font-weight:660; letter-spacing:-.02em; }
+.pt-row:not(.pt-head):hover { background:color-mix(in srgb, var(--fg) 3%, transparent); }
+.pt-row.deal .nm { color:var(--good); }
+.pt-g { font-size:13px; }
+
+/* Seçiciler: tablonun üstünde ödeme dönemi ve destek modeli yan yana. */
+.pt-ctl { display:flex; flex-wrap:wrap; justify-content:center; gap:14px 28px; margin-bottom:22px; }
+.ctl { display:grid; justify-items:center; gap:8px; }
+.ctl-l { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+.seg-sup button { display:grid; justify-items:center; gap:2px; padding-block:8px; }
+.seg-sup button small { font-size:11.5px; font-weight:500; opacity:.75; }
+.sup-pick { display:inline-flex; align-items:baseline; gap:10px; background:none; border:1px solid var(--line); color:var(--fg);
+            padding:8px 14px; font:inherit; cursor:pointer; }
+.sup-pick span { font-size:12.5px; font-weight:500; color:var(--dim); }
+.sup-pick[aria-pressed="true"] { border-color:var(--good); }
+.sup-pick[aria-pressed="true"] span { color:var(--good); }
 
 /* ─── Takımınızı kurun ─── */
 .blocks { display:grid; gap:14px; }
@@ -288,7 +318,13 @@ body.menu-open { overflow:hidden; }
   .pt-row { gap:8px; padding:16px 12px; }
   .pt-row > * { padding:0; }
   .pt-row .nm { padding-bottom:4px; }
-  .pt-row .c.pc { padding:10px 6px; background:var(--panel-2); border:1px solid var(--line-soft); }
+  .pt-row .c.pc { padding:10px 6px; border:1px solid var(--line-soft); }
+  .pt-row .c.pc:not(.tx):not(.vc) { background:var(--panel-2); }
+  .pt-row .c.tx { border-color:color-mix(in srgb, var(--c-tx) 35%, transparent); }
+  .pt-row .c.vc { border-color:color-mix(in srgb, var(--c-vc) 35%, transparent); }
+  .pt-ctl { gap:14px; }
+  .ctl, .ctl .seg { width:100%; }
+  .ctl .seg button { flex:1; }
 
   .blk > summary { padding:20px 16px 18px; gap:8px; }
   .blk h3.bt { font-size:25px; }
@@ -320,10 +356,38 @@ body.menu-open { overflow:hidden; }
 @supports not (color:color-mix(in srgb, red, blue)) {
   .guar { border:1px solid var(--good); background:none; }
   .pt-row.hl { background:var(--panel-2); }
+  .pt-row .c.tx, .pt-row .c.vc { background:none; }
   .blk[open] { border-color:var(--cat); }
   .blk > summary { background:none; }
   .faces .face { background:var(--panel-2); }
   .agent:hover { border-color:var(--cat); }
   .portrait { border:1px solid var(--cat); background:var(--panel-2); }
   .tbar { background:var(--panel); }
+}
+
+/* Hesaplayıcı: fiyat hücresi seçici, alt çubukta şube ve toplam */
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.pt-hint { margin:0 0 10px; font-size:13.5px; color:var(--dim); }
+.pt-head .ctx { display:block; font-weight:500; text-transform:none; letter-spacing:0; color:var(--dim); }
+.pk { all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:baseline; flex-wrap:wrap; gap:2px 4px;
+  padding:6px 30px 6px 10px; margin:-6px -10px; border-radius:10px; border:1px solid transparent; position:relative; transition:background .15s, border-color .15s; }
+.pk:hover { background:color-mix(in srgb, var(--fg) 6%, transparent); border-color:var(--line); }
+.pk:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
+.pk i { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:18px; height:18px; border-radius:50%;
+  display:grid; place-items:center; font-style:normal; font-size:12px; line-height:1; border:1px solid var(--line); color:var(--dim); }
+.c.pc.on .pk { background:color-mix(in srgb, var(--good) 14%, transparent); border-color:color-mix(in srgb, var(--good) 55%, transparent); }
+.c.pc.on .pk i { background:var(--good); border-color:var(--good); color:var(--bg); }
+.tbar .br { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--dim); }
+.tbar .br button, .tbar .clr { all:unset; cursor:pointer; box-sizing:border-box; }
+.tbar .br button { width:30px; height:30px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; color:var(--fg); font-size:16px; }
+.tbar .br button:hover { background:color-mix(in srgb, var(--fg) 8%, transparent); }
+.tbar .br b { min-width:18px; text-align:center; color:var(--fg); font-size:15px; }
+.tbar .clr { font-size:13px; color:var(--dim); text-decoration:underline; text-underline-offset:3px; }
+.tbar .clr:hover { color:var(--fg); }
+@media (max-width:720px) {
+  .tbar { flex-wrap:wrap; row-gap:8px; }
+  .tbar .who { flex-basis:100%; }
+  .tbar .who .s { display:block; }
+  .tbar .clr { display:none; }
+  .pk { padding-right:26px; }
 }

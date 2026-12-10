@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 import { LINKS } from './v2-content.mjs';
 import { ticker } from './v2-chrome.mjs';
 import { ANALYTICS_SNIPPET } from './site-analytics.mjs';
-import { blocksHtml, categoryDefs, faqHtml, noteText, setLang, startsHtml, structuredData, tableHtml } from '../js/pricing.mjs';
+import { billingSeg, blocksHtml, categoryDefs, controlsHtml, faqHtml, noteText, setLang, structuredData, tableHtml } from '../js/pricing.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const URL_TR = 'https://stoaix.com/pricing';
@@ -38,16 +38,18 @@ const TEXT = {
     langSwitch: '<a href="/en/pricing" hreflang="en" style="opacity:.45">EN</a><span class="sep">/</span><span>TR</span>',
     brief: 'Tanışma görüşmesi',
     eyebrow: 'Şeffaf fiyatlandırma', h1: 'Pazarlamadan satışa, kliniğinizi büyüten <em>tek sistem.</em>',
-    lead: 'Hastayı getiren reklamdan randevuyu teyit eden asistana kadar her adım tek yerde. Fiyatlar açık: ihtiyacınız olanı seçer, yalnızca onun için ödersiniz.',
-    guarantee: '30 gün para iade garantisi', billing: 'Ödeme dönemi', monthly: 'Aylık', yearly: 'Yıllık', yearlyOff: '−%20',
+    lead: 'Tüm asistanları ve fiyatlarını tek tabloda keşfedin. İhtiyacınız olanı seçin, yalnızca onun için ödeyin.',
+    guarantee: '30 gün para iade garantisi',
     starts: 'Başlangıç fiyatları', more: 'Tüm asistanlar ve dahil olanlar ↓',
-    incl: ['CRM dahil', 'Tüm entegrasyonlar dahil', 'Kurulum dahil', 'Taahhüt yok'],
+    incl: ['CRM dahil', 'Tüm entegrasyonlar dahil', 'Kurulum dahil', 'Peşin ödeme yok'],
+    pickHint: 'Bir fiyata dokunun, takımınıza eklensin. Toplamınız ekranın altında görünür.',
+    branches: 'Şube', clear: 'Temizle', less: 'Bir şube azalt', moreBr: 'Bir şube ekle',
     pricesEye: 'Tüm fiyatlar', pricesH: 'Her asistanın fiyatı ve içindekiler, tek tabloda',
-    pricesP: 'Yazılı asistanlar WhatsApp, Instagram ve web sitenizden gelen mesajlara; sesli asistanlar telefon aramalarına bakar. Fiyatlar aylık ve ABD doları cinsindendir.',
+    pricesP: '<b>Yazılı asistan</b> WhatsApp, Instagram ve web sitenizden gelen mesajlara yazarak cevap verir. <b>Sesli asistan</b> telefonu açar ve hastayı arar. Fiyat iki seçiminize göre değişir: ödeme dönemi ve destek modeli. Fiyatlar aylık, ABD doları cinsindendir.',
     tableLabel: 'Asistan fiyatları ve dahil olanlar',
     teamEye: 'Takımınızı kurun', teamH: 'Kliniğinizin ihtiyacına göre asistanlarınızı seçin',
     teamP: 'Asistanlar üç alanda çalışır: hastayı getirir, gelen hastayı kaçırmaz, tedaviden sonra da elde tutar. Birlikte seçtikçe takım indirimi kendiliğinden uygulanır.',
-    teamHint: 'Resepsiyonist, Takip Uzmanı ve Randevu Asistanı birlikte seçildiğinde <b>yazılıda $50, seslide $100</b> takım indirimi uygulanır.',
+    teamHint: 'Resepsiyonist, Takip Uzmanı ve Randevu Asistanı birlikte seçildiğinde <b>yazılıda $50, seslide $100</b> takım indirimi uygulanır. Üç pazarlama asistanı birlikte <b>$500</b>.',
     faqEye: 'Sık sorulanlar', faqH: 'Fiyatlar hakkında merak edilenler',
     ctaH: 'Kliniğiniz için doğru takımı birlikte seçelim.',
     ctaP: '20 dakikalık görüşmede hasta akışınıza bakar, hangi asistanların fark yaratacağını birlikte belirleriz.',
@@ -62,16 +64,18 @@ const TEXT = {
     langSwitch: '<span>EN</span><span class="sep">/</span><a href="/pricing" hreflang="tr" style="opacity:.45">TR</a>',
     brief: 'Request a briefing',
     eyebrow: 'Transparent pricing', h1: 'From marketing to sales, your clinic grows on <em>one system.</em>',
-    lead: 'Every step in one place, from the ad that brings the patient to the agent that confirms the appointment. Pricing is open: choose what you need and pay only for that.',
-    guarantee: '30-day money-back guarantee', billing: 'Billing period', monthly: 'Monthly', yearly: 'Annual', yearlyOff: '−20%',
+    lead: 'Explore every agent and its price in one table. Choose what you need and pay only for that.',
+    guarantee: '30-day money-back guarantee',
     starts: 'Starting prices', more: 'All agents and what’s included ↓',
-    incl: ['CRM included', 'All integrations included', 'Setup included', 'No commitment'],
+    incl: ['CRM included', 'All integrations included', 'Setup included', 'No upfront payment'],
+    pickHint: 'Tap a price to add it to your team. Your total appears at the bottom of the screen.',
+    branches: 'Locations', clear: 'Clear', less: 'One location less', moreBr: 'One more location',
     pricesEye: 'All prices', pricesH: 'Every agent’s price and what’s included, in one table',
-    pricesP: 'Written agents handle messages from WhatsApp, Instagram and your website; voice agents handle phone calls. Prices are monthly, in US dollars.',
+    pricesP: 'A <b>written agent</b> replies in writing to messages from WhatsApp, Instagram and your website. A <b>voice agent</b> answers the phone and calls patients. The price depends on two choices: billing period and support model. Prices are per month, in US dollars.',
     tableLabel: 'Agent prices and what’s included',
     teamEye: 'Build your team', teamH: 'Choose the agents your clinic needs',
     teamP: 'Agents work in three areas: they bring patients in, make sure no enquiry is missed, and keep patients after treatment. Select them together and the team discount applies automatically.',
-    teamHint: 'When the Receptionist, Follow-up Specialist and Appointment Agent are selected together, a team discount of <b>$50 on written and $100 on voice</b> applies.',
+    teamHint: 'When the Receptionist, Follow-up Specialist and Appointment Agent are selected together, a team discount of <b>$50 on written and $100 on voice</b> applies. All three marketing agents together cost <b>$500</b>.',
     faqEye: 'FAQ', faqH: 'Common questions about pricing',
     ctaH: 'Let’s choose the right team for your clinic together.',
     ctaP: 'In a 20-minute call we look at your patient flow and work out which agents will make a difference.',
@@ -112,7 +116,7 @@ function page(lang) {
 <meta name="twitter:site" content="@stoaix">
 
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>${lang === 'tr' ? '\n<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>' : ''}
-<link rel="stylesheet" href="/css/pricing.css?v=3">
+<link rel="stylesheet" href="/css/pricing.css?v=5">
 
 <!-- Tema, ilk boyamadan önce uygulanır; tercih ana sayfayla ortak. -->
 <script>
@@ -184,22 +188,14 @@ ${ticker(lang)}<header class="nav gut">
     <h1>${c.h1}</h1>
     <p>${c.lead}</p>
     <span class="guar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>${c.guarantee}</span>
-    <div class="seg" role="group" aria-label="${c.billing}">
-      <button type="button" id="bill-m" data-billing="monthly" aria-pressed="true">${c.monthly}</button>
-      <button type="button" id="bill-y" data-billing="yearly" aria-pressed="false">${c.yearly}<span class="off">${c.yearlyOff}</span></button>
-    </div>
-    <div class="starts" id="starts" aria-label="${c.starts}">${startsHtml()}</div>
-    <a class="starts-more" href="#h-prices">${c.more}</a>
     <div class="incl">${c.incl.map((x) => `<span>${x}</span>`).join('')}</div>
   </section>
 
   <section class="sec gut" aria-labelledby="h-prices">
     <div class="wrap">
-      <div class="sec-h">
-        <span class="eyebrow">${c.pricesEye}</span>
-        <h2 id="h-prices">${c.pricesH}</h2>
-        <p>${c.pricesP}</p>
-      </div>
+      <h2 class="sr" id="h-prices">${c.pricesH}</h2>
+      <div class="pt-ctl" id="ptCtl">${controlsHtml()}</div>
+      <p class="pt-hint">${c.pickHint}</p>
       <div class="pt" id="priceTable" role="table" aria-label="${c.tableLabel}">${tableHtml()}</div>
       <p class="pt-note" id="ptNote">${noteText()}</p>
     </div>
@@ -211,10 +207,7 @@ ${SHOW_TEAM ? `
         <span class="eyebrow">${c.teamEye}</span>
         <h2 id="h-team">${c.teamH}</h2>
         <p>${c.teamP}</p>
-        <div class="seg" role="group" aria-label="${c.billing}">
-          <button type="button" data-billing="monthly" aria-pressed="true">${c.monthly}</button>
-          <button type="button" data-billing="yearly" aria-pressed="false">${c.yearly}<span class="off">${c.yearlyOff}</span></button>
-        </div>
+        ${billingSeg()}
       </div>
       <div class="blocks" id="blocks">${blocksHtml()}</div>
       <p class="team-hint">${c.teamHint}</p>
@@ -242,15 +235,14 @@ ${SHOW_TEAM ? `
   <span class="brand" style="font-size:15px"><span class="mark" style="width:20px;height:20px" aria-hidden="true"></span>STOAIX</span>
   <span>${c.footer}</span>
 </footer>
-${SHOW_TEAM ? `
 <div class="tbar gut" id="tbar" hidden>
-  <div class="faces" id="tbarFaces"></div>
   <div class="who"><div class="t" id="tbarNames"></div><div class="s" id="tbarNote"></div></div>
-  <div class="sum"><div class="v num" id="tbarTotal"></div><div class="s num" id="tbarSub"></div></div>
+  <div class="br"><span>${c.branches}</span><button type="button" data-branch="-1" aria-label="${c.less}">−</button><b class="num" id="tbarBranches">1</b><button type="button" data-branch="1" aria-label="${c.moreBr}">+</button></div>
+  <div class="sum"><div class="v num" id="tbarTotal"></div><div class="s" id="tbarSub"></div></div>
+  <button type="button" class="clr" data-clear>${c.clear}</button>
   <a class="btn" ${CALL}>${c.barBtn}</a>
 </div>
-` : ''}
-<script type="module" src="/js/pricing.mjs?v=4"></script>
+<script type="module" src="/js/pricing.mjs?v=7"></script>
 <script src="/js/demo-popup.js?v=6" defer></script>
 </body>
 </html>
