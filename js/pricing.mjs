@@ -27,8 +27,8 @@ const SUPPORT_UPLIFT = { std: 0, direct: 0.3 };
 const BRANCH_DISCOUNT = 0.5;
 
 const BLOCKS_TR = [
-  { id: 'mkt', title: 'Pazarlama', tag: 'Doğru hastayı kliniğinize getirir; reklam bütçeniz boşa gitmez.', color: 'var(--c-mkt)' },
   { id: 'sales', title: 'Satış', tag: 'Gelen hiçbir hasta adayı cevapsız ya da takipsiz kalmaz.', color: 'var(--c-sales)', open: true },
+  { id: 'mkt', title: 'Pazarlama', tag: 'Doğru hastayı kliniğinize getirir; reklam bütçeniz boşa gitmez.', color: 'var(--c-mkt)' },
   { id: 'loyal', title: 'Hasta Sadakati', tag: 'Tedavi biter, ilişki sürer: takip ve yorum.', color: 'var(--c-loyal)' }
 ];
 

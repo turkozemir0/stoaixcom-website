@@ -242,7 +242,7 @@ ${SHOW_TEAM ? `
   <button type="button" class="clr" data-clear>${c.clear}</button>
   <a class="btn" ${CALL}>${c.barBtn}</a>
 </div>
-<script type="module" src="/js/pricing.mjs?v=6"></script>
+<script type="module" src="/js/pricing.mjs?v=7"></script>
 <script src="/js/demo-popup.js?v=6" defer></script>
 </body>
 </html>
