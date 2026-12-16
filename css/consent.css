@@ -1,0 +1,31 @@
+/* Çerez onayı — js/consent.js ile birlikte. "Reddet" ve "Kabul et" aynı
+   görünürlükte (aynı boyut, aynı stil); "Ayarlar" ikincil. */
+.stx-cc{--cc-bg:#FBFAF7;--cc-fg:#14140F;--cc-muted:#55554C;--cc-line:#DAD6CC;--cc-btn-bg:#14140F;--cc-btn-fg:#FBFAF7;
+  position:fixed;left:0;right:0;bottom:0;z-index:2147483000;padding:16px;pointer-events:none;
+  font:14px/1.5 'Inter v2',Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--cc-fg)}
+@media (prefers-color-scheme:dark){
+  .stx-cc{--cc-bg:#101012;--cc-fg:#F2F2F0;--cc-muted:#A6A6A0;--cc-line:#2A2A30;--cc-btn-bg:#F2F2F0;--cc-btn-fg:#0A0A0B}
+}
+.stx-cc--panel{top:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);pointer-events:auto}
+.stx-cc-box{position:relative;pointer-events:auto;max-width:720px;margin:0 auto;background:var(--cc-bg);color:var(--cc-fg);
+  border:1px solid var(--cc-line);border-radius:14px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.stx-cc--panel .stx-cc-box{width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto}
+.stx-cc-title{margin:0 0 6px;font-size:16px;font-weight:600;line-height:1.3;color:inherit}
+.stx-cc-text{margin:0 0 14px;color:var(--cc-muted)}
+.stx-cc-text a{color:inherit;text-decoration:underline}
+.stx-cc-actions{display:flex;flex-wrap:wrap;gap:8px}
+.stx-cc-btn{flex:1 1 140px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--cc-btn-bg);
+  background:var(--cc-btn-bg);color:var(--cc-btn-fg);font:inherit;font-weight:600;cursor:pointer}
+.stx-cc-btn--ghost{background:transparent;color:var(--cc-fg);border-color:var(--cc-line)}
+.stx-cc-btn:focus-visible{outline:2px solid #2340F0;outline-offset:2px}
+.stx-cc-x{position:absolute;top:8px;right:8px;flex:none;min-height:0;width:36px;height:36px;padding:0;border:0;
+  background:transparent;color:var(--cc-fg);font-size:22px;font-weight:400;line-height:1}
+.stx-cc-rows{margin:0 0 16px;border-top:1px solid var(--cc-line)}
+.stx-cc-row{padding:12px 0;border-bottom:1px solid var(--cc-line)}
+.stx-cc-row-head{display:flex;align-items:center;gap:10px;cursor:pointer}
+.stx-cc-row-title{font-weight:600;flex:1}
+.stx-cc-always{font-size:12px;color:var(--cc-muted)}
+.stx-cc-row-head input{width:20px;height:20px;margin:0;accent-color:var(--cc-btn-bg);cursor:pointer}
+.stx-cc-row-head input:disabled{cursor:not-allowed}
+.stx-cc-row-desc{margin:4px 0 0;font-size:13px;color:var(--cc-muted)}
+@media (max-width:520px){.stx-cc{padding:8px}.stx-cc-box{padding:16px}.stx-cc-btn{flex-basis:100%}}

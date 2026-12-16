@@ -47,10 +47,7 @@ import { COPY, LINKS } from './vsl-content.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-/* ─── Ölçüm kimlikleri — sitenin geri kalanıyla aynı ───────────── */
-const GA_ID      = 'G-53TMTQML2Q';
-const CLARITY_ID = 'wnyyri0jrz';
-const PIXEL_ID   = '1426016022664547';
+/* ─── Ölçüm kimlikleri js/consent.js'te — çerez onayıyla yüklenir ─── */
 
 /* Kendi sunucumuzdaki Meta Conversions API ucu.
    🔑 YENİ DOSYA AÇILMADI: Vercel'de fonksiyon sayısı sınırı dolu (12/12).
@@ -523,6 +520,8 @@ function script(t, opts) {
   /* Sunucu tarafı Meta olayı. Pixel ile AYNI event_id gidiyor; Meta iki
      kaydı tekilleştiriyor, dönüşüm iki kez sayılmıyor. */
   function capi(eventName,eventId,extra){
+    /* Sunucu tarafı Meta olayı da pazarlama iznine bağlı. */
+    if(!(W.stoaixConsent&&W.stoaixConsent.has('marketing'))) return;
     var body=JSON.stringify(Object.assign({
       eventName:eventName, eventId:eventId,
       sourceUrl:location.href, fbc:fbc(), fbp:cookie('_fbp')
@@ -927,35 +926,11 @@ function head(t, o) {
 <style>${CSS}</style>
 
 <!-- ═══ ÖLÇÜM ═══════════════════════════════════════════════════
-     🔑 PIXEL HEMEN, GA + CLARITY GECİKMELİ. Ana sayfada üçü birden
-     gecikmeli yükleniyor çünkü orada organik trafik var. Burada
-     ziyaretçinin her biri ücretli: Pixel geç yüklenirse bir kısmı
-     sayfadan çıkmadan önce hiç sayılmaz ve kampanya yanlış kişiye
-     optimize olur. async olduğu için boyamayı geciktirmiyor. -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','${PIXEL_ID}'); fbq('track','PageView');
-(function(){
-  var loaded=false;
-  function load(){
-    if(loaded)return; loaded=true;
-    var g=document.createElement('script'); g.async=true;
-    g.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
-    document.head.appendChild(g);
-    window.dataLayer=window.dataLayer||[];
-    function gtag(){dataLayer.push(arguments);} window.gtag=gtag;
-    gtag('js',new Date()); gtag('config','${GA_ID}');
-    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");
-  }
-  var evs=['scroll','pointerdown','touchstart','keydown','click'];
-  function first(){evs.forEach(function(e){window.removeEventListener(e,first,{passive:true});});load();}
-  evs.forEach(function(e){window.addEventListener(e,first,{passive:true});});
-  if('requestIdleCallback' in window) requestIdleCallback(load,{timeout:2500});
-  else setTimeout(load,2500);
-})();
-</script>
-<noscript><img height="1" width="1" style="display:none" alt=""
-  src="https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1"></noscript>
+     Çerez onayına bağlı (KVKK / UK PECR). js/consent.js gtag, clarity
+     ve fbq kuyruklarını hemen kurar — erken olaylar (video_start vb.)
+     kaybolmaz — ama GA4, Clarity ve Meta Pixel script'lerini SADECE
+     izin gelince indirir. Analitik → GA4 + Clarity, pazarlama → Pixel. -->
+<script src="/js/consent.js?v=1"></script>
 </head>`;
 }
 
