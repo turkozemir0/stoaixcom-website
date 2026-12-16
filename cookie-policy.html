@@ -62,30 +62,13 @@
   ]
 }
 </script>
-<!-- Analytics: ilk kullanıcı etkileşiminde VEYA en geç ~3.5sn (idle) yüklenir. -->
+<!-- Analytics: js/consent.js — çerez onayı gelmeden GA4, Clarity ve Meta Pixel yüklenmez. -->
+<script src="/js/consent.js?v=1"></script>
 <script>
 (function () {
-  var loaded = false;
-  function loadAnalytics() {
-    if (loaded) return; loaded = true;
-    var g = document.createElement('script'); g.async = true;
-    g.src = 'https://www.googletagmanager.com/gtag/js?id=G-53TMTQML2Q';
-    document.head.appendChild(g);
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ dataLayer.push(arguments); } window.gtag = gtag;
-    gtag('js', new Date()); gtag('config', 'G-53TMTQML2Q');
-    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","wnyyri0jrz");
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1426016022664547'); fbq('track', 'PageView');
-  }
-  var evs = ['scroll','mousemove','touchstart','pointerdown','keydown','click'];
-  function onFirst(){ evs.forEach(function(e){ window.removeEventListener(e, onFirst, {passive:true}); }); loadAnalytics(); }
-  evs.forEach(function(e){ window.addEventListener(e, onFirst, {passive:true}); });
-  if ('requestIdleCallback' in window) requestIdleCallback(loadAnalytics, { timeout: 3500 });
-  else setTimeout(loadAnalytics, 3500);
-
   /* CTA tıklaması = iletişim dönüşümü; Calendly ve WhatsApp ayrı kanal olarak etiketlenir.
-     Buton davranışı değişmez: link yeni sekmede açılır, olay arka planda gönderilir. */
+     Buton davranışı değişmez: link yeni sekmede açılır. Olay, ilgili izin yoksa
+     consent.js kuyruğunda kalır ve hiçbir yere gönderilmez. */
   var ctaFired = {};
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href*="calendly.com"], a[href*="wa.me"]') : null;
@@ -93,7 +76,6 @@
     var ch = a.href.indexOf('wa.me') > -1 ? 'whatsapp' : 'calendly-booking';
     if (ctaFired[ch]) return;
     ctaFired[ch] = true;
-    loadAnalytics();
     var label = (a.textContent || '').trim().slice(0, 80);
     if (window.fbq)  fbq('track', 'Lead', { content_name: label, content_category: ch });
     if (window.gtag) gtag('event', 'generate_lead', { link_text: label, link_url: a.href, channel: ch });
@@ -176,7 +158,7 @@
   
   <h1 class="page-title">Cookie Policy</h1>
   <div class="hero-grid">
-    <p>Last updated: 1 May 2026 · STOAIX Ltd, London, UK</p>
+    <p>Last updated: 16 December 2026 · STOAIX Ltd, London, UK</p>
   </div>
   
 </section>
@@ -209,13 +191,19 @@
         </tr>
         <tr>
           <td><strong>Analytics</strong></td>
-          <td>Google Analytics (_ga, _gid)</td>
-          <td>Understand how visitors use the site (anonymised)</td>
+          <td>Google Analytics (_ga, _ga_*)</td>
+          <td>Measure which pages are visited and how the site is used</td>
           <td>Up to 2 years</td>
         </tr>
         <tr>
+          <td><strong>Analytics</strong></td>
+          <td>Microsoft Clarity (_clck, _clsk, CLID)</td>
+          <td>Session replay and heatmaps: clicks, scrolling and page interactions</td>
+          <td>Up to 1 year</td>
+        </tr>
+        <tr>
           <td><strong>Marketing</strong></td>
-          <td>Meta Pixel (_fbp)</td>
+          <td>Meta Pixel (_fbp, _fbc)</td>
           <td>Measure ad performance, retargeting</td>
           <td>90 days</td>
         </tr>
@@ -232,19 +220,23 @@
     <p>These cookies are strictly necessary for the website to function. They cannot be disabled without breaking core features such as login and checkout.</p>
 
     <h2>Analytics Cookies</h2>
-    <p>We use Google Analytics to understand aggregate usage patterns (pages visited, session duration, traffic sources). Data is anonymised — we do not identify individual users.</p>
+    <p>Analytics cookies are only set if you choose "Accept all" or switch on "Analytics" in the cookie banner. Until then, these tools are not loaded.</p>
+    <p><strong>Google Analytics</strong> shows us usage patterns such as pages visited, session duration and traffic sources. It uses an online identifier (a cookie ID) and your IP address, which Google processes to work out an approximate location. We do not use Google Analytics to find out who you are by name, but the data is not anonymous: it is linked to a device identifier and can be combined with other information.</p>
+    <p><strong>Microsoft Clarity</strong> records how visitors interact with pages (clicks, mouse movement, scrolling) so we can see where the site is hard to use. Clarity is set to hide text typed into forms. For how Microsoft handles this data, see the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.</p>
 
     <h2>Marketing Cookies</h2>
+    <p>Marketing cookies are only set if you choose "Accept all" or switch on "Marketing" in the cookie banner.</p>
     <p>We use the Meta Pixel to measure the effectiveness of our advertising on Facebook and Instagram, and to show relevant ads to people who have visited our site. You can opt out via <a href="https://www.facebook.com/privacy/policies/cookies" target="_blank" rel="noopener">Facebook's cookie settings</a>.</p>
 
     <h2>Managing Cookies</h2>
     <p>You can control cookies through:</p>
     <ul>
       <li>Your browser settings — most browsers allow you to refuse or delete cookies.</li>
-      <li>Our cookie banner when you first visit the site.</li>
+      <li>Our cookie banner when you first visit the site. You can change or withdraw your choice at any time via <a href="#cookie-settings" data-cookie-settings>Cookie preferences</a> (also linked in the footer of every page). Withdrawing is as easy as giving consent.</li>
       <li>Emailing us at <a href="mailto:hello@stoaix.com">hello@stoaix.com</a> to withdraw consent.</li>
     </ul>
     <p>Disabling non-essential cookies will not affect your ability to browse the site, but may reduce the relevance of ads you see elsewhere.</p>
+    <p>Your choice is stored in your browser (localStorage key <code>stoaix_consent</code>, with the date and the categories you chose) so we do not ask again on every page. We ask again after 12 months.</p>
 
     <h2>Changes</h2>
     <p>We may update this Cookie Policy from time to time. The "Last updated" date at the top of this page will reflect any changes.</p>
